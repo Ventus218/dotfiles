@@ -24,8 +24,8 @@ return {
             -- We generally prioritize the lsp formatter and use these as fallbacks
             default_format_opts = { lsp_format = "prefer" },
             format_on_save = function()
-                if vim.fs.root(0, ".obsidian") then
-                    return nil -- disable on-save formatting when in obsidian vault
+                if vim.fs.root(0, ".obsidian") and vim.fs.root(0, "fis3-fomase") then
+                    return nil -- disable on-save formatting when in FoMaSE obsidian vaults
                 else
                     return {}
                 end
